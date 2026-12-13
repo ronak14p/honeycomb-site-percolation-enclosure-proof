@@ -1,0 +1,253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\title{A two-sided bound for site percolation on the honeycomb lattice}
+\author{Ronak Patel (Avon Labs)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\section*{Abstract}
+
+We compare root-to-boundary events by replacing sites on one sublattice with three independent spokes. A weighted deletion argument controls repeated contacts with a marked component. A self-dual triangular hyperlattice then gives an interval of width $0.039535$ for the critical probability.
+
+\section*{Main result}
+
+\textbf{Theorem 1.} For independent Bernoulli site percolation on the infinite honeycomb lattice,
+with critical probability defined as the infimum of parameters giving a positive
+probability of an infinite open cluster, we obtain
+\[
+ \boxed{0.677795 < p_c^{\mathrm{site}}(\mathbb H) < 0.717330.}
+\]
+The proof compares one connection event at a time. In a degree-three
+neighborhood, the only obstruction to a simple pairwise comparison is that two
+neighbors may already reach the same marked set. We bound the probability of
+this obstruction by deleting one random variable in the exterior.
+
+Wierman [2] obtained
+0.656246 and 0.739695 by substitution against the martini lattice. Our changes
+are +0.021549 and $-0.022365$. The width goes from 0.083449 to 0.039535,
+a reduction of $52.62\%$. The numerical estimate $0.697040230(5)$ [3]
+attributed to Jacobsen's critical-polynomial work lies inside. It plays no role
+in the proof. Comparison with this published interval does not establish
+priority over every other result.
+
+\section*{1. Incidence geometry and random variables}
+
+Take a triangular mesh with unit basis vectors at 60 degrees. Index its points
+by $B_z$, $z\in\mathbb Z^2$. Put $A_z$ at the centroid of the triangle with
+corners $B_{z+d}$ for $d\in\{0,e_1,e_2\}$, and draw exactly the three
+centroid-to-corner segments. These are the upward triangles. Each B belongs to
+three, each edge has length $1/\sqrt3$, and the angles at both kinds of vertex
+are 120 degrees. Each downward triangle together with the adjacent thirds of
+its three upward neighbors gives one regular hexagonal face. This partitions
+the plane and identifies the incidence graph with the honeycomb lattice.
+The six ordered nonzero differences of distinct offsets are distinct, so the
+three A neighbors of any B have six different other B neighbors.
+
+Give each A an independent gate of probability $p$. Independently, at each B
+fix one of two rules in advance, sampling independently the random variables
+specified by that rule across centers.
+
+\begin{itemize}\item Site rule. One Bernoulli $p$ bit enables all three incident edges or none.
+\item Star rule. Three independent Bernoulli $b$ bits enable the respective edges.\end{itemize}
+
+\section*{1.1. The reference model}
+
+An edge conducts precisely when enabled at B and its A gate is open. Closed
+vertices may be retained as isolated vertices. All site rules give exactly the
+site model. In the all-star model regroup by A. Each upward triangle uses
+one A bit and three different incidence bits. Even at a shared B, distinct
+triangles use distinct bits. Their partitions are therefore independent.
+The B vertices themselves now have no random state. Connectivity of B vertices
+is exactly that induced by these partitions, by expanding or contracting
+two-edge passages through A. Infinite components correspond since degrees are finite.
+
+\textbf{Lemma 2.} For $0<b<1$ and $3b^2-b^3>1$, the all-star model percolates if $p(3b^2-b^3)>1$ and exhibits exponential decay if $p(3b^2-b^3)<1$.
+
+\textbf{Proof.} We invoke Bollobás and Riordan [1, Theorem 2.1 and Figure 2.5]. Corollary 2.3 gives the corresponding three-terminal criterion.
+The input from their percolation theorem is that a strict increase on every
+nontrivial partition upset from a self-dual hyperlattice law gives percolation,
+and a strict decrease gives exponential decay. Here the triangular hyperlattice
+is periodic and connected, with one orbit of upward faces. Its dual points are
+the centers of the downward triangles. Around each upward face the three
+neighboring dual points make a downward face, so a half-turn and translation
+identify the two hyperlattices. The dual exchanges the discrete and full
+partitions and permutes the three pair states, which are equiprobable.
+The probabilities of full, any specified pair alone, and discrete are
+\[
+ T=pb^3,\qquad U=pb^2(1-b),\qquad N=1-T-3U.
+\]
+For fixed $0<b<1$ with $3b^2-b^3>1$, equality $T=N$ occurs at
+$p_*=(3b^2-b^3)^{-1}\in(0,1)$. All five states have positive mass there.
+Every nonempty proper upset contains the full partition and excludes the
+discrete one, hence has probability $p[b^3+k b^2(1-b)]$ for some
+$0\le k\le3$. This verifies strict comparison for every such upset as $p$
+varies. Consequently the sign of
+\[
+ T-N=p(3b^2-b^3)-1
+\]
+decides the two open regimes, positive for percolation and negative for
+exponential decay. Both reference choices below satisfy the stated restriction
+on $b$ (already true at $b=79/100$ by substitution and monotonicity).
+No conclusion about existence at equality is needed.
+
+\section*{2. Finite experiment}
+
+Use the graph ball of even radius $2n$, $n\ge2$, around a B vertex $s$.
+Its sphere consists of B vertices. Force the root and sphere B incidences
+enabled, wire the sphere into one vertex $t$, and test $s\leftrightarrow t$.
+Every A retains its three incidences. Wiring is equivalent to stopping on first
+arrival at the sphere. In either homogeneous model the probability is between
+the ordinary root-to-sphere probability and that probability divided by
+$q^2$, where $q=p$ for sites and $q=b$ for stars. Indeed, expose the interior,
+choose deterministically a simple successful path stopping at first arrival,
+and restore the two independent endpoint requirements on its first and last
+edges. The ordinary probabilities decrease to the root's infinite-cluster
+probability by local finiteness. Positive probability of percolation is
+equivalent to positivity at this B root by countability, B transitivity and
+the fact that every infinite cluster meets B.
+
+\section*{2.1. Replacing one center}
+
+Replace one interior B center $v$ at a time. Remove its incidences and call
+the remainder the exterior. If $s,t$ are already connected the choice is
+irrelevant. Otherwise label each of the three A neighbors by its connection to
+$s$, to $t$, or to neither. When either mark is absent the choice is again
+irrelevant. The remaining cases are
+
+\begin{itemize}\item $S$, one neighbor of each mark and one unmarked,
+\item $D$, two of one mark and one of the other.\end{itemize}
+
+Write $S,D$ also for their probabilities under the exterior product measure.
+The site rule succeeds with probability $p$ in both cases. For the star rule
+the probabilities are $b^2$ and $2b^2-b^3$, respectively. This follows by
+requiring a spoke to each marked component. The exact change (site minus star)
+in the finite event probability is therefore
+\[
+ (S+D)(p-b^2)-D b^2(1-b). \tag{1}
+\]
+In particular $p<b^2$ suffices for the lower comparison.
+
+\section*{3. Bounding the duplicated contact}
+
+\textbf{Lemma 3.} Suppose $0<p\le b<1$. Put $a=(1-p)/p$ and $h=(1-b)/(2b)$. We claim
+\[
+ S\ \ge\ (a+h)D. \tag{2}
+\]
+
+\textbf{Proof.} Fix any mixture of rules.
+Work on the finite product space with $v$ omitted. Every D configuration
+has all three A gates open. Call the repeated mark $x$ and the other $y$.
+The neighbor carrying $y$ is in a separate component, so changes inside the
+$x$ component cannot disturb its connection.
+
+Remove the three A gates temporarily and regard the two remaining incidences
+of each as loose ends. A disabled incidence is represented by a private isolated
+end. Enabled ends attach to their B vertices. Contract the exterior components,
+keeping the marks. Reinstating each open A joins its two ends by an edge,
+possibly a loop, with A in the middle. In the $x$ component there are exactly
+two such edges. At least one touches the contracted vertex containing $x$.
+
+\textbf{Case 1.} If both touch it, closing either corresponding A gives S. Send mass $a$
+times the source configuration probability to each such target. Since closing
+the A multiplies its probability by $a$, each transfer equals its target weight.
+
+\textbf{Case 2.} Otherwise exactly one edge touches $x$. It runs from the marked component X
+to a distinct component Y, where the second edge attaches. Indeed a loop at X
+could not reach the second edge. Call these neighbors first and second.
+Closing the second A gives S and receives the same charge $a$ as above.
+
+For a second target, leave all three A open. Disable the first A's incidence
+toward Y by closing the B site there, or just that spoke for a star.
+This incidence must be enabled since its end shares Y with an end of the
+second edge. It is not forced, since neither mark belongs to Y.
+Closing a B site can also break other paths inside Y. It cannot affect X
+or the opposite marked component, since all enabled exterior connections
+through that B already belong to Y. The first A stays attached to X,
+the second loses access to X, and deletion cannot create access to the other
+mark. Thus the target is S. Send $h$ times the source probability to this
+target. Its probability is at least $2h$ times the source probability, since
+the deleted bit has parameter $p$ or $b$.
+
+\textbf{Inverse multiplicities.} We bound incoming mass over all source states.
+
+\begin{itemize}\item A target with one closed neighboring A has only one possible inverse, reopening
+  that gate. It receives at most its probability.
+\item An incidence-deletion target has all three neighboring A open. Only the two
+  still marked neighbors could have been first. Each needs a working exit to
+  retain its mark, so at most one of its two exits can be disabled. The fixed
+  rule at the far end uniquely determines the bit to restore. There are at
+  most two inverse configurations, each charging at most half the target weight.\end{itemize}
+
+These target classes are disjoint. Every D source sends at least $a+h$ times
+its weight because $a\ge h$. Summation proves (2). In particular the proof
+allows the second contact to rely entirely on the first.
+
+\section*{4. Evaluation and limit}
+
+\textbf{Proof of Theorem 1.} Use the following exact terminating decimals.
+
+\begin{center}Table 1. Reference parameters and signed margins.\par\footnotesize\begin{tabular}{lrrr}\toprule comparison  &  $p$  &  $b$  &  $T-N$\\ \midrule lower  &  0.677795  &  0.823284  &  $-3735494873872499/3125000000000000000000$\\ upper  &  0.717330  &  0.795155  &  $1191094829801197/800000000000000000000$\\ \bottomrule\end{tabular}\end{center}
+
+At the lower point $b^2-p=96541/62500000000>0$. Replacing sites by stars
+can only increase the finite probability by (1). The all-star probability
+tends to zero by Sections 1--2, hence the site model does not percolate.
+
+At the upper point $a=28267/71733$, $h=40969/318062$, $p-b^2=3402341039/40000000000>0$ and
+\[
+ (1+a+h)(p-b^2)-b^2(1-b)
+ =\frac{1382645964681287339893}{91262165784000000000000000}>0.
+\]
+By (1)--(2), replacing stars by sites can only increase the finite probability.
+The all-star model percolates, so the site model does as well by Section 2.
+All sign tests are strict and continuous in $p$ at fixed respective $b$.
+They persist for a small increase of the lower $p$ and a small decrease of
+the upper $p$, proving the strict bounds claimed.
+
+\section*{5. Scope of the certificates}
+
+The certificate stores the integer parameters, lattice offsets, weights and
+inverse multiplicity bounds. Both programs enumerate every equivalence
+relation on six loose ends and two marks, even nonplanar ones. The first uses
+restricted growth strings and label contraction. The second uses bit-set
+partitions and reachability, testing every possible splitting of Y after the
+chosen end is detached. They also check probability differences, charge
+ratios, capacity bounds and local incidence data. No random sampling or
+floating-point comparison enters the proof.
+
+This is an event-specific inequality. There is no partition transport with
+prescribed marginals asserted here.
+For the actual upper parameters, the upset ``a designated neighbor connects
+to at least one other'' has larger star probability than site probability.
+Thus unconditional site domination of this star law is impossible. The
+exterior counting argument is essential. The reference theorem, planar
+identification, lifting of the local deletion to the full product space,
+and infinite-volume passage are mathematical arguments outside the programs.
+
+\textbf{Enumeration.} The eight labels admit $B_8=4{,}140$ set partitions. Indeed, $B_0=1$ and $B_{n+1}=\sum_{j=0}^n\binom{n}{j}B_j$ by choosing which labels lie outside the block of the last label. The independent enumeration finds $450$ duplicated-contact wirings, including $216$ of the series type in Case 2. The weighted inequality sums over product configurations, whose probabilities need not be equal across wirings.
+
+\textbf{Reproduction.} Run both commands from the repository root with Python 3.10 or later. Each implementation rejects twelve altered certificates in addition to checking the supplied one.
+
+\begin{verbatim}
+python3 -B verify_primary.py
+python3 -B verify_independent.py
+\end{verbatim}
+
+\section*{Disclosure}
+
+AI tools assisted in developing the argument, writing verification code and preparing the manuscript. A separate AI reviewer examined the proof and the reference theorem, repeated the certificate checks and tested the deletion map by exhaustive enumeration on small graphs. These checks do not constitute formal verification or human peer review.
+
+\section*{References}
+
+\noindent [1] B. Bollobás and O. Riordan. Percolation on self-dual polygon configurations (2010). Theorem 2.1, Corollary 2.3 and Figure 2.5. \url{https://arxiv.org/abs/1001.4674}
+
+\noindent [2] J. C. Wierman. New bounds for the site percolation threshold of the hexagonal lattice. Journal of Physics A: Mathematical and Theoretical 55, 224017 (2022). \url{https://doi.org/10.1088/1751-8121/ac6916}
+
+\noindent [3] E. W. Weisstein. Percolation Threshold. MathWorld, Wolfram Research. \url{https://mathworld.wolfram.com/PercolationThreshold.html}
+
+\end{document}
